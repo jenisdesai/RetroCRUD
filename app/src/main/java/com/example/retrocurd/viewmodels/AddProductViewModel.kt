@@ -1,0 +1,45 @@
+package com.example.retrocurd.viewmodels
+
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.retrocurd.ProductRepository
+import com.example.retrocurd.model.CreateProductRequest
+import com.example.retrocurd.model.Product
+import kotlinx.coroutines.launch
+
+sealed class AddUiState<out T>{
+    object Loading: AddUiState<Nothing>()
+    data class Success<T>(val data: T): AddUiState<T>()
+    data class Error(val message: String): AddUiState<Nothing>()
+}
+
+class AddProductViewModel : ViewModel() {
+    private val repository: ProductRepository = ProductRepository()
+    private val _uiStateForAdd = MutableLiveData<AddUiState<Product>?>()
+    val uiStateForAdd: LiveData<AddUiState<Product>?> = _uiStateForAdd
+
+    fun addProduct(productRequest: CreateProductRequest) {
+        viewModelScope.launch {
+            _uiStateForAdd.value = AddUiState.Loading
+            try {
+                val response = repository.createProduct(productRequest = productRequest)
+                val body = response.body()
+                if (response.isSuccessful && body != null) {
+                    _uiStateForAdd.value = AddUiState.Success(body)
+                } else {
+                    _uiStateForAdd.value = AddUiState.Error("Failed to add product: ${response.message()}")
+                }
+
+            } catch (e: Exception) {
+                _uiStateForAdd.value = AddUiState.Error(e.message ?: "An unknown error occurred")
+            }
+        }
+    }
+
+    fun resetState() {
+        _uiStateForAdd.value = null
+    }
+}
+
