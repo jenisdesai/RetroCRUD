@@ -41,7 +41,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="View and manage product information"
+                    android:text="View and manage product information with jenis"
                     android:textColor="#94A3B8"
                     android:textSize="13sp" />
 

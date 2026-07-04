@@ -97,6 +97,9 @@ class productDetailFragment : Fragment() {
                 }
             }
         }
+        println("this is my first message")
+        println("this is my seconde message")
+
 
         if (productId != -1) {
             viewModel.getProductById(productId)
