@@ -99,7 +99,7 @@ class productDetailFragment : Fragment() {
         }
         println("this is my first message")
         println("this is my seconde message")
-        println("this is my third message")
+        println("this is my fourth message")
 
 
         if (productId != -1) {
