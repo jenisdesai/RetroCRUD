@@ -1,4 +1,4 @@
-package com.example.retrocurd.fragments
+package com.example.retrocurd.fragment
 
 import android.os.Bundle
 import android.util.Log
@@ -11,8 +11,8 @@ import androidx.navigation.fragment.findNavController
 import com.example.retrocurd.R
 import com.example.retrocurd.databinding.FragmentProductDetailBinding
 import com.example.retrocurd.model.UpdateProductRequest
-import com.example.retrocurd.viewmodels.ProductDetailViewModel
-import com.example.retrocurd.viewmodels.UiStateDetail
+import com.example.retrocurd.viewmodel.ProductDetailViewModel
+import com.example.retrocurd.viewmodel.UiStateDetail
 import com.google.android.material.snackbar.Snackbar
 
 class productDetailFragment : Fragment() {
@@ -97,9 +97,7 @@ class productDetailFragment : Fragment() {
                 }
             }
         }
-        println("this is my first message")
-        println("this is my seconde message")
-        println("this is my fourth message")
+
 
 
         if (productId != -1) {

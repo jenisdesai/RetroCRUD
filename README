@@ -1,0 +1,93 @@
+# RetroCurd
+
+RetroCurd is a simple Android application built to learn modern Android development using Kotlin and the MVVM architecture.
+
+The project uses the DummyJSON REST API to perform product-related operations and demonstrates how to structure an Android application using Repository Pattern, LiveData, Retrofit, and Navigation Component.
+
+---
+
+## Features
+
+- View product list
+- View product details
+- Add a new product
+- Update product information
+- Delete a product
+- MVVM Architecture
+- Repository Pattern
+- RecyclerView with ListAdapter & DiffUtil
+- Navigation Component with Safe Args
+- ViewBinding
+- Material Design UI
+- Light and Dark Theme support
+
+---
+
+## Tech Stack
+
+- Kotlin
+- XML
+- MVVM
+- Retrofit
+- LiveData
+- Repository Pattern
+- RecyclerView
+- Navigation Component
+- ViewBinding
+- Material Components
+
+---
+
+## API
+
+This project uses the free DummyJSON API.
+
+https://dummyjson.com/products
+
+---
+
+## Project Structure
+
+```
+activity/
+adapter/
+api/
+database/
+fragment/
+model/
+repository/
+viewmodel/
+```
+
+---
+
+## What I Learned
+
+While building this project I learned:
+
+- MVVM Architecture
+- Repository Pattern
+- Retrofit API integration
+- CRUD operations using REST APIs
+- RecyclerView
+- Navigation Component
+- ViewBinding
+- LiveData
+- Project organization and package structure
+- Basic Git and GitHub workflow
+
+---
+
+## Future Improvements
+
+- Convert LiveData to StateFlow
+- Add Hilt for Dependency Injection
+- Improve error handling
+- Better UI animations
+- Unit Testing
+
+---
+
+## Author
+
+Jenis Desai

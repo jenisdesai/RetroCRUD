@@ -7,22 +7,22 @@
 
     <fragment
         android:id="@+id/productListFragment"
-        android:name="com.example.retrocurd.fragments.ProductListFragment"
+        android:name="com.example.retrocurd.fragment.ProductListFragment"
         android:label="fragment_product_list"
         tools:layout="@layout/fragment_product_list" />
     <fragment
         android:id="@+id/productDetailFragment"
-        android:name="com.example.retrocurd.fragments.productDetailFragment"
+        android:name="com.example.retrocurd.fragment.productDetailFragment"
         android:label="fragment_product_detail"
         tools:layout="@layout/fragment_product_detail" />
     <fragment
         android:id="@+id/addProductFragment"
-        android:name="com.example.retrocurd.fragments.AddProductFragment"
+        android:name="com.example.retrocurd.fragment.AddProductFragment"
         android:label="fragment_add_product"
         tools:layout="@layout/fragment_add_product" />
     <fragment
         android:id="@+id/webFragment"
-        android:name="com.example.retrocurd.fragments.WebFragment"
+        android:name="com.example.retrocurd.fragment.WebFragment"
         android:label="fragment_web"
         tools:layout="@layout/fragment_web" />
 </navigation>

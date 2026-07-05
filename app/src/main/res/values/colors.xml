@@ -2,4 +2,29 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!--  Screen / surfaces  -->
+    <color name="screen_background">#F5F7FA</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="header_card_background">#1E293B</color>
+    <color name="input_background">#F8FAFC</color>
+    <color name="divider_color">#F1F5F9</color>
+    <!--  Text  -->
+    <color name="text_on_dark">#FFFFFF</color>
+    <color name="text_on_dark_muted">#94A3B8</color>
+    <color name="text_label">#374151</color>
+    <color name="text_primary">#1E293B</color>
+    <color name="text_hint">#CBD5E1</color>
+    <color name="text_hint_secondary">#94A3B8</color>
+    <color name="text_prefix">#64748B</color>
+    <!--  Input borders  -->
+    <color name="input_stroke">#CBD5E1</color>
+    <color name="input_stroke_light">#E2E8F0</color>
+    <!--  Accent (brand blue)  -->
+    <color name="accent_blue">#3B82F6</color>
+    <color name="accent_blue_ripple">#2563EB</color>
+    <!--  Destructive (delete)  -->
+    <color name="error_red">#EF4444</color>
+    <color name="error_red_background">#FEF2F2</color>
+    <color name="error_red_stroke">#FCA5A5</color>
+    <color name="error_red_ripple">#FECACA</color>
 </resources>

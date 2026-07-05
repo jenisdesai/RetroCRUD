@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FA"
+    android:background="@color/screen_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -17,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardBackgroundColor="#1E293B"
+            app:cardBackgroundColor="@color/header_card_background"
             app:cardCornerRadius="16dp"
             app:cardElevation="4dp">
 
@@ -40,7 +40,7 @@
                         android:layout_height="22dp"
                         android:layout_gravity="center"
                         android:src="@android:drawable/ic_input_add"
-                        app:tint="#3B82F6" />
+                        app:tint="@color/accent_blue" />
 
                 </FrameLayout>
 
@@ -52,8 +52,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Add New Product"
-                        android:textColor="#FFFFFF"
+                        android:text="@string/title_add_new_product"
+                        android:textColor="@color/text_on_dark"
                         android:textSize="20sp"
                         android:textStyle="bold"
                         android:letterSpacing="0.02" />
@@ -62,8 +62,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
-                        android:text="Fill in the details below to create a listing"
-                        android:textColor="#94A3B8"
+                        android:text="@string/subtitle_add_product"
+                        android:textColor="@color/text_on_dark_muted"
                         android:textSize="12sp" />
 
                 </LinearLayout>
@@ -77,7 +77,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="16dp"
             app:cardElevation="2dp">
 
@@ -92,8 +92,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
-                    android:text="PRODUCT INFORMATION"
-                    android:textColor="#94A3B8"
+                    android:text="@string/label_product_information"
+                    android:textColor="@color/text_on_dark_muted"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.08" />
@@ -102,8 +102,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Product Title"
-                    android:textColor="#374151"
+                    android:text="@string/label_product_title"
+                    android:textColor="@color/text_label"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.02" />
@@ -115,12 +115,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:layout_marginBottom="18dp"
-                    app:boxBackgroundColor="#F8FAFC"
+                    app:boxBackgroundColor="@color/input_background"
                     app:boxCornerRadiusBottomEnd="10dp"
                     app:boxCornerRadiusBottomStart="10dp"
                     app:boxCornerRadiusTopEnd="10dp"
                     app:boxCornerRadiusTopStart="10dp"
-                    app:boxStrokeColor="#CBD5E1"
+                    app:boxStrokeColor="@color/input_stroke"
                     app:boxStrokeWidth="1dp"
                     app:hintEnabled="false"
                     app:errorEnabled="true">
@@ -129,12 +129,12 @@
                         android:id="@+id/etTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="e.g. Wireless Bluetooth Headphones"
+                        android:hint="@string/hint_product_title_example"
                         android:inputType="textCapSentences"
                         android:maxLines="1"
                         android:padding="14dp"
-                        android:textColor="#1E293B"
-                        android:textColorHint="#CBD5E1"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_hint"
                         android:textSize="15sp" />
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -143,8 +143,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Description"
-                    android:textColor="#374151"
+                    android:text="@string/label_description"
+                    android:textColor="@color/text_label"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.02" />
@@ -156,12 +156,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:layout_marginBottom="18dp"
-                    app:boxBackgroundColor="#F8FAFC"
+                    app:boxBackgroundColor="@color/input_background"
                     app:boxCornerRadiusBottomEnd="10dp"
                     app:boxCornerRadiusBottomStart="10dp"
                     app:boxCornerRadiusTopEnd="10dp"
                     app:boxCornerRadiusTopStart="10dp"
-                    app:boxStrokeColor="#CBD5E1"
+                    app:boxStrokeColor="@color/input_stroke"
                     app:boxStrokeWidth="1dp"
                     app:hintEnabled="false"
                     app:errorEnabled="true"
@@ -172,15 +172,15 @@
                         android:id="@+id/etDescription"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Describe your product in detail..."
+                        android:hint="@string/hint_description_detailed"
                         android:inputType="textCapSentences|textMultiLine"
                         android:minLines="4"
                         android:maxLines="6"
                         android:maxLength="300"
                         android:gravity="top|start"
                         android:padding="14dp"
-                        android:textColor="#1E293B"
-                        android:textColorHint="#CBD5E1"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_hint"
                         android:textSize="15sp" />
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -190,15 +190,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginBottom="18dp"
-                    android:background="#F1F5F9" />
+                    android:background="@color/divider_color" />
 
                 <!-- Section Label -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
-                    android:text="PRICING &amp; CATEGORY"
-                    android:textColor="#94A3B8"
+                    android:text="@string/label_pricing_category"
+                    android:textColor="@color/text_on_dark_muted"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.08" />
@@ -207,8 +207,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Category"
-                    android:textColor="#374151"
+                    android:text="@string/label_category"
+                    android:textColor="@color/text_label"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.02" />
@@ -220,15 +220,15 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:layout_marginBottom="18dp"
-                    app:boxBackgroundColor="#F8FAFC"
+                    app:boxBackgroundColor="@color/input_background"
                     app:boxCornerRadiusBottomEnd="10dp"
                     app:boxCornerRadiusBottomStart="10dp"
                     app:boxCornerRadiusTopEnd="10dp"
                     app:boxCornerRadiusTopStart="10dp"
-                    app:boxStrokeColor="#CBD5E1"
+                    app:boxStrokeColor="@color/input_stroke"
                     app:boxStrokeWidth="1dp"
                     app:startIconDrawable="@android:drawable/ic_menu_sort_by_size"
-                    app:startIconTint="#94A3B8"
+                    app:startIconTint="@color/text_on_dark_muted"
                     app:hintEnabled="false"
                     app:errorEnabled="true">
 
@@ -236,12 +236,12 @@
                         android:id="@+id/etCategory"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="e.g. Electronics, Clothing, Books"
+                        android:hint="@string/hint_category_example"
                         android:inputType="textCapWords"
                         android:maxLines="1"
                         android:padding="14dp"
-                        android:textColor="#1E293B"
-                        android:textColorHint="#CBD5E1"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_hint"
                         android:textSize="15sp" />
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -250,8 +250,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Price"
-                    android:textColor="#374151"
+                    android:text="@string/label_price"
+                    android:textColor="@color/text_label"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.02" />
@@ -262,15 +262,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    app:boxBackgroundColor="#F8FAFC"
+                    app:boxBackgroundColor="@color/input_background"
                     app:boxCornerRadiusBottomEnd="10dp"
                     app:boxCornerRadiusBottomStart="10dp"
                     app:boxCornerRadiusTopEnd="10dp"
                     app:boxCornerRadiusTopStart="10dp"
-                    app:boxStrokeColor="#CBD5E1"
+                    app:boxStrokeColor="@color/input_stroke"
                     app:boxStrokeWidth="1dp"
-                    app:prefixText="$ "
-                    app:prefixTextColor="#64748B"
+                    app:prefixText="@string/price_prefix"
+                    app:prefixTextColor="@color/text_prefix"
                     app:hintEnabled="false"
                     app:errorEnabled="true">
 
@@ -278,12 +278,12 @@
                         android:id="@+id/etPrice"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="0.00"
+                        android:hint="@string/hint_price_zero"
                         android:inputType="numberDecimal"
                         android:maxLines="1"
                         android:padding="14dp"
-                        android:textColor="#1E293B"
-                        android:textColorHint="#CBD5E1"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_hint"
                         android:textSize="15sp" />
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -297,7 +297,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="16dp"
             app:cardElevation="2dp">
 
@@ -313,16 +313,16 @@
                     style="@style/Widget.MaterialComponents.Button"
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
-                    android:text="Add Product"
+                    android:text="@string/btn_add_product"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/text_on_dark"
                     android:letterSpacing="0.03"
-                    app:backgroundTint="#3B82F6"
+                    app:backgroundTint="@color/accent_blue"
                     app:cornerRadius="12dp"
-                    app:rippleColor="#2563EB"
+                    app:rippleColor="@color/accent_blue_ripple"
                     app:icon="@android:drawable/ic_input_add"
-                    app:iconTint="#FFFFFF"
+                    app:iconTint="@color/text_on_dark"
                     app:iconGravity="textStart"
                     app:iconPadding="8dp" />
 
@@ -333,13 +333,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="44dp"
                     android:layout_marginTop="6dp"
-                    android:text="Clear Fields"
+                    android:text="@string/btn_clear_fields"
                     android:textSize="14sp"
-                    android:textColor="#94A3B8"
-                    app:rippleColor="#F1F5F9"
+                    android:textColor="@color/text_on_dark_muted"
+                    app:rippleColor="@color/divider_color"
                     app:cornerRadius="12dp"
                     app:icon="@android:drawable/ic_menu_close_clear_cancel"
-                    app:iconTint="#94A3B8"
+                    app:iconTint="@color/text_on_dark_muted"
                     app:iconGravity="textStart"
                     app:iconPadding="6dp" />
 
@@ -347,7 +347,6 @@
 
         </androidx.cardview.widget.CardView>
 
-        <!-- Progress Bar (hidden by default) -->
         <LinearLayout
             android:id="@+id/layoutProgress"
             android:layout_width="match_parent"
@@ -366,8 +365,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Adding product..."
-                android:textColor="#64748B"
+                android:text="@string/msg_adding_product"
+                android:textColor="@color/text_prefix"
                 android:textSize="14sp" />
 
         </LinearLayout>

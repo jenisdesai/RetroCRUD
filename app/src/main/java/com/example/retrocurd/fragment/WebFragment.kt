@@ -1,4 +1,4 @@
-package com.example.retrocurd.fragments
+package com.example.retrocurd.fragment
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.webkit.WebViewClient
 import androidx.activity.OnBackPressedCallback
-import com.example.retrocurd.R
 import com.example.retrocurd.databinding.FragmentWebBinding
 
 

@@ -1,4 +1,4 @@
-package com.example.retrocurd.fragments
+package com.example.retrocurd.fragment
 
 import android.os.Bundle
 import android.util.Log
@@ -9,11 +9,11 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.retrocurd.ProductAdapter
+import com.example.retrocurd.adapter.ProductAdapter
 import com.example.retrocurd.R
 import com.example.retrocurd.databinding.FragmentProductListBinding
-import com.example.retrocurd.viewmodels.ProductListViewModel
-import com.example.retrocurd.viewmodels.UiState
+import com.example.retrocurd.viewmodel.ProductListViewModel
+import com.example.retrocurd.viewmodel.UiState
 import com.google.android.material.snackbar.Snackbar
 
 class ProductListFragment : Fragment(R.layout.fragment_product_list) {

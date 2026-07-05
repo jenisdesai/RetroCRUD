@@ -1,12 +1,12 @@
-package com.example.retrocurd.viewmodels
+package com.example.retrocurd.viewmodel
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.retrocurd.ProductRepository
 import com.example.retrocurd.model.Product
 import com.example.retrocurd.model.UpdateProductRequest
+import com.example.retrocurd.repository.ProductRepository
 import kotlinx.coroutines.launch
 
 sealed class UiStateDetail<out T>{

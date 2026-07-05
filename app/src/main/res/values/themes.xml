@@ -1,9 +1,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!--  Base application theme.  -->
     <style name="Base.Theme.RetroCurd" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!--  Customize your light theme here.  -->
+        <item name="colorPrimary">@color/accent_blue</item>
+        <item name="colorOnPrimary">@color/text_on_dark</item>
+        <item name="colorSurface">@color/card_background</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:colorBackground">@color/screen_background</item>
+        <item name="colorError">@color/error_red</item>
     </style>
-
-    <style name="Theme.RetroCurd" parent="Base.Theme.RetroCurd" />
+    <style name="Theme.RetroCurd" parent="Base.Theme.RetroCurd"/>
 </resources>

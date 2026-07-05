@@ -3,4 +3,37 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="add_product">Add Product</string>
+    <!-- ===== Add Product Screen ===== -->
+    <string name="title_add_new_product">Add New Product</string>
+    <string name="subtitle_add_product">Fill in the details below to create a listing</string>
+    <string name="label_product_information">PRODUCT INFORMATION</string>
+    <string name="label_pricing_category">PRICING &amp; CATEGORY</string>
+    <string name="hint_product_title_example">e.g. Wireless Bluetooth Headphones</string>
+    <string name="hint_description_detailed">Describe your product in detail…</string>
+    <string name="hint_category_example">e.g. Electronics, Clothing, Books</string>
+    <string name="btn_add_product">Add Product</string>
+    <string name="btn_clear_fields">Clear Fields</string>
+    <string name="msg_adding_product">Adding product…</string>
+
+    <!-- ===== Product Detail Screen ===== -->
+    <string name="title_product_details">Product Details</string>
+    <string name="subtitle_product_detail">View and manage product information with jenis</string>
+    <string name="hint_enter_product_title">Enter product title</string>
+    <string name="hint_enter_description">Enter product description</string>
+    <string name="hint_enter_category">Enter category</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_update">Update</string>
+
+    <!-- ===== Shared field labels ===== -->
+    <string name="label_product_title">Product Title</string>
+    <string name="label_description">Description</string>
+    <string name="label_category">Category</string>
+    <string name="label_price">Price</string>
+    <string name="hint_price_zero">0.00</string>
+    <string name="price_prefix">$ </string>
+
+    <!-- ===== Product Item (RecyclerView row) ===== -->
+    <string name="placeholder_product_title">Product Title</string>
+    <string name="placeholder_product_price">$99.99</string>
+
 </resources>

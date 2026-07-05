@@ -1,4 +1,4 @@
-package com.example.retrocurd.fragments
+package com.example.retrocurd.fragment
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -9,8 +9,8 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.retrocurd.databinding.FragmentAddProductBinding
 import com.example.retrocurd.model.CreateProductRequest
-import com.example.retrocurd.viewmodels.AddProductViewModel
-import com.example.retrocurd.viewmodels.AddUiState
+import com.example.retrocurd.viewmodel.AddProductViewModel
+import com.example.retrocurd.viewmodel.AddUiState
 import com.google.android.material.snackbar.Snackbar
 
 class AddProductFragment : Fragment() {
