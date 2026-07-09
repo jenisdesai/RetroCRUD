@@ -1,15 +1,18 @@
 package com.example.retrocurd.viewmodel
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.retrocurd.model.CreateProductRequest
 import com.example.retrocurd.model.Product
 import com.example.retrocurd.repository.ProductRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 sealed class AddUiState<out T>{
+    object Idle : AddUiState<Nothing>()
+
     object Loading: AddUiState<Nothing>()
     data class Success<T>(val data: T): AddUiState<T>()
     data class Error(val message: String): AddUiState<Nothing>()
@@ -17,8 +20,8 @@ sealed class AddUiState<out T>{
 
 class AddProductViewModel : ViewModel() {
     private val repository: ProductRepository = ProductRepository()
-    private val _uiStateForAdd = MutableLiveData<AddUiState<Product>?>()
-    val uiStateForAdd: LiveData<AddUiState<Product>?> = _uiStateForAdd
+    private val _uiStateForAdd = MutableStateFlow<AddUiState<Product>>(AddUiState.Idle)
+    val uiStateForAdd = _uiStateForAdd.asStateFlow()
 
     fun addProduct(productRequest: CreateProductRequest) {
         viewModelScope.launch {
@@ -38,8 +41,8 @@ class AddProductViewModel : ViewModel() {
         }
     }
 
-    fun resetState() {
-        _uiStateForAdd.value = null
-    }
+//    fun resetState() {
+//        _uiStateForAdd.value = null
+//    }
 }
 

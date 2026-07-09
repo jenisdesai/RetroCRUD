@@ -6,12 +6,16 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.retrocurd.databinding.FragmentAddProductBinding
 import com.example.retrocurd.model.CreateProductRequest
 import com.example.retrocurd.viewmodel.AddProductViewModel
 import com.example.retrocurd.viewmodel.AddUiState
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.launch
 
 class AddProductFragment : Fragment() {
 
@@ -32,22 +36,31 @@ class AddProductFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        viewModel.uiStateForAdd.observe(viewLifecycleOwner) { state ->
-            when (state) {
-                is AddUiState.Loading -> {
-                    binding.layoutProgress.visibility = View.VISIBLE
-                }
-                is AddUiState.Success -> {
-                    binding.layoutProgress.visibility = View.GONE
-                    Snackbar.make(binding.root, "Product added successfully", Snackbar.LENGTH_SHORT).show()
-                    findNavController().popBackStack()
-                }
-                is AddUiState.Error -> {
-                    binding.layoutProgress.visibility = View.GONE
 
-                    Snackbar.make(binding.root, "Error: ${state.message}", Snackbar.LENGTH_SHORT).show()
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED){
+                viewModel.uiStateForAdd.collect { state ->
+
+                    when (state) {
+                        is AddUiState.Loading -> {
+                            binding.layoutProgress.visibility = View.VISIBLE
+                        }
+                        is AddUiState.Success -> {
+                            binding.layoutProgress.visibility = View.GONE
+                            Snackbar.make(binding.root, "Product added successfully", Snackbar.LENGTH_SHORT).show()
+                            findNavController().popBackStack()
+                        }
+                        is AddUiState.Error -> {
+                            binding.layoutProgress.visibility = View.GONE
+
+                            Snackbar.make(binding.root, "Error: ${state.message}", Snackbar.LENGTH_SHORT).show()
+                        }
+                        is AddUiState.Idle -> {
+                            binding.layoutProgress.visibility = View.GONE
+                        }
+
+                    }
                 }
-                else -> {}
             }
         }
 
@@ -56,14 +69,12 @@ class AddProductFragment : Fragment() {
         }
 
         binding.btnClear.setOnClickListener {
-            viewModel.resetState()
+//            viewModel.resetState()
             binding.etTitle.text?.clear()
             binding.etDescription.text?.clear()
             binding.etCategory.text?.clear()
             binding.etPrice.text?.clear()
         }
-
-
     }
     private fun addProduct(){
         val title = binding.etTitle.text.toString().trim()

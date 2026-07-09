@@ -7,6 +7,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.retrocurd.model.ProductResponse
 import com.example.retrocurd.repository.ProductRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 sealed class UiState <out T>{
@@ -17,14 +20,13 @@ sealed class UiState <out T>{
 
 class ProductListViewModel: ViewModel() {
 
-    private val _resultState = MutableLiveData<UiState<ProductResponse>>()
-    val resultState: LiveData<UiState<ProductResponse>> get() = _resultState
+    private val _resultState = MutableStateFlow<UiState<ProductResponse>>(UiState.Loading)
+    val resultState = _resultState.asStateFlow()
 
     private val repository = ProductRepository()
 
     fun getProduct() {
         viewModelScope.launch {
-            _resultState.value = UiState.Loading
             try {
                 val data = repository.getProducts()
                 if (data.isSuccessful && data.body() != null) {

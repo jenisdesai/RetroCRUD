@@ -1,15 +1,15 @@
 package com.example.retrocurd.viewmodel
-
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.retrocurd.model.Product
 import com.example.retrocurd.model.UpdateProductRequest
 import com.example.retrocurd.repository.ProductRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 sealed class UiStateDetail<out T>{
+    object Idle: UiStateDetail<Nothing>()
     object Loading: UiStateDetail<Nothing>()
     data class Success<T>(val data: T): UiStateDetail<T>()
     data class Error(val message: String): UiStateDetail<Nothing>()
@@ -19,16 +19,16 @@ class ProductDetailViewModel: ViewModel() {
     private val repository = ProductRepository()
 
     //Get
-    private val _productState = MutableLiveData<UiStateDetail<Product>>()
-    val productState: LiveData<UiStateDetail<Product>> get() = _productState
+    private val _productState = MutableStateFlow<UiStateDetail<Product>>(UiStateDetail.Loading)
+    val productState = _productState.asStateFlow()
 
     //update
-    private val _updateState = MutableLiveData<UiStateDetail<Product>>()
-    val updateState: LiveData<UiStateDetail<Product>> get() = _updateState
+    private val _updateState = MutableStateFlow<UiStateDetail<Product>>(UiStateDetail.Idle)
+    val updateState = _updateState.asStateFlow()
 
     //Delete
-    private val _deleteState = MutableLiveData<UiStateDetail<Product>>()
-    val deleteState: LiveData<UiStateDetail<Product>> get() = _deleteState
+    private val _deleteState = MutableStateFlow<UiStateDetail<Product>>(UiStateDetail.Idle)
+    val deleteState = _deleteState.asStateFlow()
 
     fun getProductById(id: Int) {
         viewModelScope.launch {
