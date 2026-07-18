@@ -15,8 +15,10 @@ import com.example.retrocurd.model.CreateProductRequest
 import com.example.retrocurd.viewmodel.AddProductViewModel
 import com.example.retrocurd.viewmodel.AddUiState
 import com.google.android.material.snackbar.Snackbar
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class AddProductFragment : Fragment() {
 
     private var _binding: FragmentAddProductBinding? =null

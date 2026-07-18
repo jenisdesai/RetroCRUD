@@ -7,10 +7,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.retrocurd.model.ProductResponse
 import com.example.retrocurd.repository.ProductRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 sealed class UiState <out T>{
     object Loading: UiState<Nothing>()
@@ -18,12 +20,12 @@ sealed class UiState <out T>{
     data class Error(val message: String): UiState<Nothing>()
 }
 
-class ProductListViewModel: ViewModel() {
+@HiltViewModel
+class ProductListViewModel @Inject constructor(private val repository: ProductRepository) : ViewModel() {
 
     private val _resultState = MutableStateFlow<UiState<ProductResponse>>(UiState.Loading)
     val resultState = _resultState.asStateFlow()
 
-    private val repository = ProductRepository()
 
     fun getProduct() {
         viewModelScope.launch {

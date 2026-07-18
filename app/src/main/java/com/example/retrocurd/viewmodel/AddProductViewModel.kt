@@ -6,9 +6,11 @@ import androidx.lifecycle.viewModelScope
 import com.example.retrocurd.model.CreateProductRequest
 import com.example.retrocurd.model.Product
 import com.example.retrocurd.repository.ProductRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 sealed class AddUiState<out T>{
     object Idle : AddUiState<Nothing>()
@@ -17,9 +19,8 @@ sealed class AddUiState<out T>{
     data class Success<T>(val data: T): AddUiState<T>()
     data class Error(val message: String): AddUiState<Nothing>()
 }
-
-class AddProductViewModel : ViewModel() {
-    private val repository: ProductRepository = ProductRepository()
+@HiltViewModel
+class AddProductViewModel @Inject constructor(private val repository: ProductRepository) : ViewModel() {
     private val _uiStateForAdd = MutableStateFlow<AddUiState<Product>>(AddUiState.Idle)
     val uiStateForAdd = _uiStateForAdd.asStateFlow()
 

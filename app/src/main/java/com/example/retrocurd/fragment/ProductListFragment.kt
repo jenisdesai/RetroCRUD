@@ -18,8 +18,10 @@ import com.example.retrocurd.databinding.FragmentProductListBinding
 import com.example.retrocurd.viewmodel.ProductListViewModel
 import com.example.retrocurd.viewmodel.UiState
 import com.google.android.material.snackbar.Snackbar
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class ProductListFragment : Fragment(R.layout.fragment_product_list) {
 
     private var _binding: FragmentProductListBinding? = null

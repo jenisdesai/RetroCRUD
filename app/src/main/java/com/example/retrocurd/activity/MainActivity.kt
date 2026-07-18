@@ -10,7 +10,9 @@ import androidx.navigation.fragment.NavHostFragment
 import com.example.retrocurd.R
 import com.example.retrocurd.databinding.ActivityMainBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     override fun onCreate(savedInstanceState: Bundle?) {

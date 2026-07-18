@@ -17,8 +17,10 @@ import com.example.retrocurd.model.UpdateProductRequest
 import com.example.retrocurd.viewmodel.ProductDetailViewModel
 import com.example.retrocurd.viewmodel.UiStateDetail
 import com.google.android.material.snackbar.Snackbar
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class productDetailFragment : Fragment() {
     private var _binding: FragmentProductDetailBinding? =null
     private val binding get() = _binding!!
